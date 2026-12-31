@@ -141,8 +141,9 @@ class MonitorHealthTest(unittest.TestCase):
     def test_history_survives_restart(self):
         self.monitor.sample()
         self.monitor.close()
-        self.monitor=Monitor(self.base,CONFIG)
-        self.assertEqual(self.monitor.health_view(24)["attempts"],1)
+        # Close the restarted monitor before Windows removes the temporary database.
+        with closing(Monitor(self.base,CONFIG)) as restarted:
+            self.assertEqual(restarted.health_view(24)["attempts"],1)
 
     def test_collector_failure_keeps_last_snapshot(self):
         m=self.monitor
