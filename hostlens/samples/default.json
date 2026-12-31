@@ -1,0 +1,9 @@
+{
+  "interval": 5,
+  "windows_audit": true,
+  "capture_scenes": true,
+  "login_threshold": 5,
+  "watch_dirs": ["watch"],
+  "burst_threshold": 8,
+  "disabled_rules": []
+}

@@ -1,0 +1,2 @@
+HostLens integrity monitor - harmless sample.
+Edit this text file and save to verify FIM-01.
