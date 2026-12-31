@@ -1,0 +1,151 @@
+/* Health legend, selectable time columns and channel details */
+.healthHeader,.hFocus,.healthRanges,.hLegend,.hLegend span,.hStates span,.hLabels,.hAxis,.healthMetrics>div{display:flex}
+.healthHeader,.hFocus{align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.healthHeader{padding:22px 26px}
+.healthHeader p,.hFocus p,.hFocus>div>span,.healthHint,.healthMetrics span,.healthMetrics small,.hLegend,.hStates span{font-size:13px;color:var(--soft)}
+.healthRanges{background:#eef3fc;border-radius:10px;padding:4px;gap:5px}
+.healthRanges button{color:#50668c;padding:7px 16px;font-size:13px;border-radius:7px}
+.healthRanges button.active{background:white;color:var(--blue);font-weight:650;box-shadow:0 1px 5px #203c7c16}
+.healthMetrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:linear-gradient(110deg,#0e254e,#16468e 76%,#1c56ad);padding:21px 13px}
+.healthMetrics>div{flex-direction:column;gap:4px;padding:0 18px}
+.healthMetrics>div+div{border-left:1px solid #ffffff30}
+.healthMetrics strong{color:white;font-size:27px;letter-spacing:-.5px;font-weight:650}
+.healthMetrics span{color:#d8ebff}
+.healthMetrics small{color:#aecaed;font-size:12px}
+.healthBody,.healthDetail{padding:21px 26px}
+.hLegend{align-items:center;flex-wrap:wrap;gap:10px 22px;margin-bottom:17px}
+.hLegend span,.hStates span{align-items:center;gap:7px}
+.hc{display:block;width:11px;height:11px;border-radius:3px;background:#ecf0f7}
+.hc.hc-ok{background:#16ab8a}.hc.hc-limited{background:#efa539}.hc.hc-failed{background:#ed6064}.hc.hc-empty{background:#e8edf5}
+.hc.hc-unsupported{background:repeating-linear-gradient(130deg,#eef2f8,#eef2f8 3px,#c0cede 3px,#c0cede 5px)}.hc.hc-off{background:#8292ae}
+.healthScroll{overflow-x:auto}
+.healthGrid{display:grid;grid-template-columns:82px minmax(0,1fr);min-width:535px;padding:3px}
+.minuteGrid{min-width:760px}
+.hLabels,.hColumns .column{display:grid;grid-template-rows:repeat(6,23px);align-items:center;gap:7px}
+.hLabels{font-size:12.5px;color:#465e84}
+.hColumns{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:3px}
+.hColumns .column{position:relative;min-width:0;justify-content:stretch;grid-template-columns:1fr}
+.hColumns .hc{width:100%;height:100%;border-radius:4px}
+.hColumns .column:hover,.hColumns .marked{outline:2px solid #204fab;outline-offset:1px;border-radius:5px}
+.hAxis{grid-column:2;justify-content:space-between;color:#6e819b;font:12px/1.6 Consolas,monospace;margin-top:13px}
+.healthHint{font-size:12px;line-height:1.75;margin-top:15px}
+.healthDetail{margin-top:17px}
+.hFocus h2{font-size:19px;margin:4px 0}
+.hStates{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:18px 0}
+.hStates>div{border:1px solid var(--border);border-radius:9px;padding:12px 14px}
+.hStates b{font-size:13px;font-weight:600}
+.hStates span{margin-top:5px}
+.hAdvice{background:#f1f6ff;border-radius:10px;font-size:13px;color:#325783;padding:14px 17px;line-height:1.8}
+nav{gap:clamp(15px,2.1vw,30px)}
+.triage .jumpGroup{flex-wrap:wrap;justify-content:flex-end}
+@media(min-width:901px) and (max-width:1180px){.bar{gap:19px}nav{gap:15px}nav button .ic{display:none}}
+@media(max-width:1000px){.triage .jumpGroup{justify-content:space-between}.hStates{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){
+  .healthHeader,.healthBody,.healthDetail{padding:16px}
+  .healthMetrics{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px 3px;gap:17px 0}
+  .healthMetrics strong{font-size:22px}.healthMetrics small{font-size:11px}
+  .healthMetrics>div{padding:0 11px}.healthMetrics>div:nth-child(3){border:0}
+  .hStates{gap:7px}.hStates>div{padding:9px 10px}.hLegend{gap:8px 13px}
+  .hLabels{position:sticky;left:0;background:white;z-index:1}
+  .healthGrid{grid-template-columns:69px minmax(0,1fr)}
+  .hFocus .btn{font-size:12px}
+  .triage .jumpGroup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .triage .jumpGroup .jump:nth-child(n){grid-column:span 1;padding:9px 1px;font-size:12px}
+  .triage .jump:nth-child(3){background:#f0f5ff;color:#2457c8;font-weight:600}
+}
+@media(max-width:480px){.triage .jump:nth-child(n+4) small{display:none}}
+
+.hRuns,.clearHealth{margin-top:17px;padding:21px 26px}
+.clearHealth{color:var(--soft);text-align:center}
+.hRuns h2 small{color:var(--blue);background:#eef3ff;font-size:12px;padding:3px 8px;border-radius:8px}
+.hRuns .healthHint{margin:5px 0 12px}
+.hRunList{max-height:320px;overflow:auto}
+.hRun{display:grid;width:100%;grid-template-columns:11px minmax(100px,1fr) minmax(190px,1.2fr) minmax(180px,1fr) 17px;gap:12px;
+  font-size:13px;text-align:left;padding:14px;border-top:1px solid var(--border);white-space:normal;overflow-wrap:anywhere}
+.hRun.current,.hRun:hover{background:#f2f6ff}
+.hRun span,.hRun small,.hRun .ic{color:#506888;font-size:13px}
+.hRun .ic{width:16px}
+.hRun:focus-visible{outline-offset:-3px}
+.hColumns .column:focus-visible{outline:2px solid #1a4798;outline-offset:1px}
+.hLegend{display:grid;grid-template-columns:repeat(6,max-content);gap:10px 20px}
+.hLegend span,.hStates span{display:grid;grid-template-columns:11px auto}
+.healthRanges{display:grid;grid-template-columns:auto auto}
+.hLabels{position:sticky;left:0;z-index:1;background:white}
+.hColumns .column{padding:0;border:0}
+@media(max-width:760px){
+ .hRuns{padding:15px}
+ .hRun{grid-template-columns:10px minmax(0,1fr) 16px;gap:3px 10px;padding:12px 5px}
+ .hRun span,.hRun small{grid-column:2;font-size:12px}
+ .hRun .ic{grid-column:3;grid-row:1 / 4}
+ .hLegend{grid-template-columns:repeat(3,1fr);gap:8px 6px}
+ .healthHeader{display:grid;grid-template-columns:minmax(0,1fr)}
+ .healthRanges{justify-self:start}
+ .healthHeader p{font-size:12px;margin-top:6px}
+ .hFocus{display:grid;grid-template-columns:minmax(0,1fr)}
+ .hFocus .btn{justify-self:start}
+ .hStates{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:365px){.hStates{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Keep all seven destinations visible even when the screen is narrow. */
+.navShort{display:none}
+.bar{gap:clamp(18px,2.6vw,42px)}
+nav{justify-content:space-between;gap:12px}
+nav button{gap:5px}
+nav button .ic{width:16px}
+@media(min-width:881px) and (max-width:1240px){
+ nav button .ic{display:none}
+ .bar{gap:18px}
+ nav{gap:8px}
+ #zone{gap:5px}
+}
+@media(min-width:881px) and (max-width:975px){
+ nav button{font-size:13px}
+ .bar{gap:11px}
+ .wrap{padding-left:18px;padding-right:18px}
+ .brand{font-size:21px}
+ nav .count{display:none}
+}
+@media(max-width:880px){
+ .bar{gap:0}
+ nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;overflow:visible}
+ nav button .ic,nav .count{display:none}
+ nav button{font-size:13px}
+}
+@media(max-width:635px){
+ .navFull{display:none}
+ .navShort{display:inline}
+ nav button{height:100%;min-width:0}
+ nav .active:after{left:10%;right:10%}
+ nav .count{display:block;position:absolute;right:5%;top:16%;width:6px;height:6px;background:#ee575b;color:transparent;padding:0;overflow:hidden}
+}
+@media(max-width:365px){
+ .brand{font-size:18px}
+ .brand svg{width:22px}
+ #zone{gap:4px}
+ #zone .iconBtn{width:27px}
+ #top .actions{gap:4px}
+ #top .actions .btn{font-size:12px;padding:6px 7px}
+ #top .actions .ic{display:none}
+}
+
+/* QtWebEngine 5.15 lacks gap for flex containers. Grid spacing works natively. */
+.legacyFlex .brand svg,.legacyFlex .rankBadge,.legacyFlex .boxIcon{margin-right:8px}
+.legacyFlex .ic:not(:only-child),.legacyFlex .stamp .ic,.legacyFlex .line .dot,.legacyFlex .bannerStatus .dot,.legacyFlex button .dot{margin-right:5px}
+.legacyFlex .btn .ic,.legacyFlex .mode .ic,.legacyFlex .jump .ic{margin-right:5px}
+.legacyFlex .navFull+.navShort+.count,.legacyFlex .strip b,.legacyFlex .jump small{margin-left:5px}
+.legacyFlex .strip .sep{margin:0 11px}
+.legacyFlex .heroLinks .ghost+.ghost,.legacyFlex .actions>*+*,.legacyFlex #zone>*+*,.legacyFlex .legend>*+*{margin-left:8px}
+.legacyFlex .triage .topCase{padding-bottom:5px}
+.legacyFlex .banner h2 strong{margin-right:8px}
+.legacyFlex .dlgBody .actions>*{margin-top:6px}
+@media(min-width:881px){
+ .legacyFlex nav{margin:0 clamp(12px,2.4vw,34px)}
+ .legacyFlex .host .resource{margin-top:13px}
+}
+@media(min-width:616px){.legacyFlex #top .stamp{margin-left:14px}}
+@media(max-width:615px){
+ .legacyFlex .hostTitle .sub{margin-left:7px}
+ .legacyFlex .strip .sep{margin:0 7px}
+ .legacyFlex #zone>*+*{margin-left:5px}
+}

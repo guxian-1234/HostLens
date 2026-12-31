@@ -1,0 +1,92 @@
+/* File evidence and field exercise */
+.fileTabs{border:0}
+.scanScope,.scanEvidence,.lessonHit{overflow-wrap:anywhere;white-space:normal}
+.scanLines{margin-top:16px;border-top:1px solid var(--border)}
+.scanEvidence{display:flex;align-items:stretch;gap:6px;flex-direction:column;text-align:left;width:100%;padding:13px 8px;border-bottom:1px solid var(--border);font-size:13px}
+.scanEvidence>span:first-child,.lessonLead,.lessonCaption,.lessonFooter,.finger,.hashPair{display:flex;align-items:center}
+.scanEvidence>span:first-child,.lessonLead,.lessonCaption{justify-content:space-between;gap:12px;flex-wrap:wrap}
+.scanEvidence>span:nth-child(2){color:var(--soft)}
+.scanEvidence:hover,.lessonHit:hover{background:#f2f6ff}
+.hashPair{gap:12px;flex-wrap:wrap}
+.hashPair .ic,.lessonRow .ic{color:#8ba3c6;width:16px}
+.digest{font:12px/1.5 Consolas,ui-monospace,monospace;color:#2f527d}
+.lessonLead{padding:25px 30px;background:radial-gradient(90% 220% at 90% 20%,#255ec3 0,transparent 66%),linear-gradient(120deg,#102548,#103574);color:white}
+.lessonLead>div:first-child{flex:1 1 380px}
+.lessonLead span{font:12px/1.5 Consolas,monospace;letter-spacing:1px;color:#b5d4ff}
+.lessonLead h2{font-size:23px;letter-spacing:.5px;margin:5px 0}
+.lessonLead p,.lessonScore{color:#d6e6ff;font-size:13px}
+.lessonScore{text-align:right}
+.lessonScore strong{display:block;font:700 36px/1.35 "Segoe UI",sans-serif;color:#fff}
+.lessonScore small{font-size:21px;font-weight:400;color:#d3e4ff}
+.lessonSteps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:#f5f8fd;border-bottom:1px solid var(--border)}
+.lessonSteps button{color:#536987;border-bottom:3px solid transparent;padding:17px 5px 15px;font-weight:550;gap:9px}
+.lessonSteps span{font:600 11px/1.6 Consolas,monospace;border-radius:6px;background:#e7eef9;padding:3px 6px}
+.lessonSteps button:hover{background:#eaf1ff}
+.lessonSteps .picked{color:var(--blue);border-color:var(--blue);background:white}
+.lessonSteps .picked span{color:white;background:var(--blue)}
+.lessonBody{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(295px,1fr);align-items:start;gap:28px;padding:25px 29px}
+.lessonBody aside{border:1px solid #dfe9f7;background:#f7faff;padding:18px 19px;border-radius:14px}
+.lessonCaption{margin-bottom:9px}
+.lessonOk,.lessonFail{padding:4px 10px;font-size:12px;border-radius:6px;color:#06725c;background:#dff8f0}
+.lessonFail{color:#b83b43;background:#ffe6e6}
+.lessonBody p{color:#546986;font-size:13px;line-height:1.75;overflow-wrap:anywhere}
+.lessonBody p b{color:var(--ink)}
+.lessonThreshold{margin-top:15px;font-size:12px;color:#5a7399}
+.lessonMatrix{margin:17px 0 10px;overflow:hidden;border:1px solid var(--border);border-radius:12px}
+.lessonRow{display:grid;grid-template-columns:minmax(96px,1fr) minmax(100px,1fr) 19px minmax(100px,1fr) 56px;align-items:center;gap:8px;padding:12px 15px;border-top:1px solid #eaf0f8;font-size:13px}
+.lessonRow .sampleName{overflow-wrap:anywhere;font-weight:500}
+.lessonRow.highlight{background:#f3f7ff}
+.lessonRow b,.legendRow{font-size:12px;color:var(--soft)}
+.lessonRow b{font-weight:500}
+.lessonRow b:last-child,.lessonRow.legendRow span:last-child{text-align:right}
+.legendRow{padding:9px 15px;background:#f6f8fb;border:0}
+.highlight b{color:var(--blue);font-weight:600}
+.finger{align-items:flex-start;gap:5px;flex-direction:column}
+.finger>span:first-child{display:flex;gap:2px;height:6px}
+.finger i{width:10px;border-radius:2px}
+.lessonBody .hashNote{color:var(--soft);font-size:12px}
+.lessonHits{margin:12px 0}
+.lessonHit{display:flex;align-items:center;width:100%;text-align:left;border:1px solid #dce7f6;background:white;font-size:13px;border-radius:8px;padding:9px 10px;gap:11px}
+.lessonHit+.lessonHit{margin-top:6px}
+.lessonHit b{font:600 12px/1.5 Consolas,monospace;color:#285bb5}
+.lessonHit span{flex:1}
+.lessonHit .ic{color:#7691ba;width:15px}
+.lessonFooter{justify-content:center;border-top:1px solid var(--border);gap:16px;padding:16px;color:var(--soft);font-size:13px;flex-wrap:wrap}
+@media(max-width:1020px){
+  .lessonBody{grid-template-columns:1fr;gap:19px}
+  .lessonSteps button{font-size:13px;gap:6px}
+}
+@media(max-width:740px){
+  .fileTabs{gap:0;justify-content:space-around;padding:0 6px}
+  .fileTabs button{font-size:13px;gap:5px}
+  .fileTabs .ic{width:15px}
+  .lessonLead{padding:17px 18px}
+  .lessonLead h2{font-size:19px}
+  .lessonScore{display:flex;gap:12px;align-items:baseline;font-size:12px}
+  .lessonScore strong,.lessonScore small{font-size:16px}
+  .lessonSteps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lessonSteps button{padding:11px 1px 9px;gap:5px;font-size:12px}
+  .lessonSteps span{padding:2px 4px}
+  .lessonBody{padding:17px 13px}
+  .lessonBody aside{padding:14px}
+  .lessonCaption h2{font-size:16px}
+  .lessonMatrix{margin-top:12px}
+  .lessonRow{grid-template-columns:minmax(0,1fr) 19px minmax(0,1fr);padding:10px 11px;gap:5px 8px}
+  .lessonRow .sampleName{grid-area:1/1/2/3}
+  .lessonRow b:last-child{grid-area:1/3/2/4}
+  .lessonRow span:nth-child(4){justify-self:end;text-align:right}
+  .lessonRow .finger:nth-child(4){align-items:flex-end}
+  .legendRow span:first-child,.legendRow span:last-child{display:none}
+  .lessonRow .digest{font-size:11px}
+  .lessonRow .finger i{width:8px}
+  .lessonFooter{padding:12px 8px;gap:11px}
+}
+@media(max-width:370px){
+  .fileTabs .ic{display:none}
+  .lessonBody{padding:15px 10px}
+  .lessonRow{gap:5px 3px;padding:9px 7px}
+  .lessonRow .digest{font-size:10px}
+  .lessonSteps span{display:none}
+}
+
+.scanNow{font-size:12px;color:#325c9b;line-height:1.7}

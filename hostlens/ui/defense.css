@@ -1,0 +1,63 @@
+/* Active protection */
+.guardPage,.guardCards,.guardPair{display:grid;gap:18px;min-width:0}
+.guardPage{grid-template-columns:minmax(0,1fr)}
+.guardCards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.guardPair{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.guardNote,.guardHead,.guardRow,.guardTag,.guardMeta,.guardMeta>span{display:flex;align-items:center;gap:10px}
+.guardNote{background:#e9f1ff;color:#344f7d;border-radius:12px;padding:14px 18px;font-size:13px;line-height:1.75}
+.guardNote .ic{color:var(--blue)}
+.guardNote.warning{background:#fff6e4;color:#925210}
+.guardHead,.guardMeta,.guardRow{justify-content:space-between}
+.guardCard{display:flex;flex-direction:column;padding:22px}
+.guardCard h2{margin:16px 0 5px;font-size:18px}
+.guardPage p,.guardMeta,.guardEmpty,.guardResult{font-size:13px;line-height:1.7;color:#556681;overflow-wrap:anywhere}
+.guardCard>p{flex:1;margin-bottom:18px}
+.guardCard .actions,.guardRow .actions{flex-wrap:wrap;min-height:39px;gap:9px}
+.guardMeta{margin:-5px 4px;flex-wrap:wrap}
+.guardTag{width:fit-content;background:#edf1f8;color:#4f6381;font-size:12px;gap:6px;border-radius:20px;padding:4px 10px;white-space:nowrap}
+.guardTag.ok{color:#027655;background:#e2f8f0}
+.guardTag.warn{color:#97530a;background:#fff3de}
+.guardTag .dot{height:6px;width:6px}
+.guardSection .guardHead{padding:20px 22px 17px;flex-wrap:wrap}
+.guardHead p,.guardRow p{margin-top:3px}
+.guardRow,.guardEmpty{border-top:1px solid #edf1f7;padding:15px 22px;overflow-wrap:anywhere}
+.guardEmpty{padding:32px 18px;text-align:center;background:#fbfcff}
+.guardRow p{font-size:12px}
+.guardRow .btn{font-size:13px;min-height:32px;padding:5px 10px}
+.guardRow .actions{flex-shrink:0}
+.guardSection .guardRow:nth-child(n+9){background:#fcfdff}
+#guardRules{scroll-margin-top:14px}
+@media(min-width:881px) and (max-width:1280px){
+ .bar{gap:20px}nav{gap:7px}nav button .ic{display:none}#zone{gap:9px}
+}
+@media(min-width:881px) and (max-width:1000px){
+ .navFull{display:none}.navShort{display:inline}nav button .ic{display:block}
+ .bar{gap:13px}#zone .sep,#zone .iconBtn:last-child{display:none}
+}
+@media(max-width:950px){
+ .guardPage,.guardCards,.guardPair{gap:12px}
+ .guardCard{padding:16px}.guardCard .btn{padding:7px 10px;font-size:13px}
+ .guardPair{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+ .guardCards{grid-template-columns:minmax(0,1fr)}
+ .guardCard h2{margin:9px 0 4px}
+ .guardCard>p{margin-bottom:12px}
+ .guardSection .guardHead,.guardRow{padding:15px 16px}
+ .guardMeta{margin:3px 2px}
+}
+@media(max-width:705px){.navFull{display:none}.navShort{display:inline}}
+@media(max-width:530px){
+ .guardRow{flex-wrap:wrap}.guardMeta{gap:5px}
+ .guardCard .btn{font-size:12.5px}
+}
+@media(max-width:365px){nav button{font-size:12px}nav .count{right:0;top:9%}}
+.guardOutcome{display:flex;gap:12px;flex-wrap:wrap;align-items:center;border-left:3px solid #426de4;background:white;padding:12px 16px}
+.guardOutcome small{color:var(--soft);margin-left:auto;font-size:12px}
+.guardRecords{max-height:385px;overflow-y:auto}
+.legacyFlex .guardTag .dot,.legacyFlex .guardOutcome b{margin-right:6px}
+.legacyFlex .guardMeta .guardTag{margin-left:6px}
+.guardReason{padding:14px 16px;background:#f1f6ff;border-radius:10px;margin:16px 0}
+.guardReason .link{margin-top:8px}
+.previewNote{margin:0 22px 14px}
+@media(max-width:615px){.previewNote{margin:0 14px 12px;padding:12px}}
