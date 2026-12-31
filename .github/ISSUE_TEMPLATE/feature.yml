@@ -1,0 +1,21 @@
+name: 功能建议
+description: 描述使用场景、可验证结果和隐私边界
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 想解决的实际问题
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: 如何用合成数据验证
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 新增采集字段、权限需求与保留时长
+      description: 无需提供真实设备数据
