@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hostlens-monitor"
+dynamic = ["version"]
+description = "Local endpoint monitoring with explainable alerts, file integrity checks and sampling diagnostics"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "HostLens contributors"}]
+dependencies = ["psutil==7.2.2"]
+keywords = ["endpoint-monitoring", "file-integrity", "windows", "security", "sqlite"]
+
+[project.scripts]
+hostlens = "hostlens.cli:main"
+
+[tool.setuptools]
+packages = ["hostlens"]
+include-package-data = false
+
+[tool.setuptools.dynamic]
+version = {attr = "hostlens.__version__"}
+
+[tool.setuptools.package-data]
+hostlens = ["ui/*.js", "ui/*.css", "ui/index.html", "samples/default.json", "samples/lab.json", "samples/security.xml", "samples/policy.txt"]
